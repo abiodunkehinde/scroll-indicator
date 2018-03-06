@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Scroll Indicator</title>
+  <style>
+    body { margin: 0; height: 300vh; background: #f1f2f6; }
+    .indicator { position: fixed; top: 0; left: 0; height: 5px; background: #6c5ce7; width: 0%; z-index: 1000; }
+    .content { padding: 60px 20px; }
+  </style>
+</head>
+<body>
+  <div class="indicator" id="indicator"></div>
+  <div class="content">
+    <h1>Scroll down to see indicator</h1>
+    <p>Keep going...</p>
+  </div>
+  <script>
+    window.onscroll = () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('indicator').style.width = scrolled + '%';
+    };
+  </script>
+</body>
+</html>
